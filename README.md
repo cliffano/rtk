@@ -76,6 +76,11 @@ Before cutting off a release, RTK checks that every resource is ready for releas
 
 A resource which fails any of these checks fails the release with an error.
 
+When selecting the current version, RTK uses the first resource other than
+`keep-a-changelog`. If the configuration contains only changelog resources,
+it still derives the version from the first changelog. All resources remain
+subject to readiness checks and are updated in their original order.
+
 ## Configuration
 
 Resources can be configured in a `.rtk.json` file. This configuration file defines which other files to manage when cutting off a release.

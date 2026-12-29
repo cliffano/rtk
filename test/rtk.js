@@ -113,6 +113,44 @@ describe("rtk - release", function () {
     });
   });
 
+  it("should use the first non-changelog resource as the version source", function (done) {
+    const self = this;
+    const changelog = { type: "keep-a-changelog", path: "CHANGELOG.md" };
+    const changelogVersion = sinon.stub().callsArgWith(1, null, "1.1.0");
+    this.rtk.resourceTypes["keep-a-changelog"] = {
+      getVersion: changelogVersion,
+      isReadyForRelease: this.isReadyForRelease,
+    };
+    this.resources.unshift(changelog);
+    this.getVersion.callsArgWith(1, null, "1.2.0-pre.0");
+    this.rtk.release("rtk", "semver", "git", function (err, results) {
+      assert.isNull(err);
+      assert.equals(results, ["1.2.0-pre.0", "pre", "release", "post"]);
+      assert.equals(changelogVersion.callCount, 0);
+      assert.same(self.getVersion.firstCall.args[0], self.resources[1]);
+      assert.equals(self.isReadyForRelease.callCount, 3);
+      assert.same(self.calls[1][1], self.resources);
+      done();
+    });
+  });
+
+  it("should preserve support for a changelog-only release", function (done) {
+    const self = this;
+    this.resources.splice(0, 2, {
+      type: "keep-a-changelog",
+      path: "CHANGELOG.md",
+    });
+    this.rtk.resourceTypes["keep-a-changelog"] =
+      this.rtk.resourceTypes.someresourcetype;
+    this.getVersion.callsArgWith(1, null, "1.1.0");
+    this.rtk.release("rtk", "semver", "git", function (err, results) {
+      assert.isNull(err);
+      assert.equals(results, ["1.1.0", "pre", "release", "post"]);
+      assert.same(self.getVersion.firstCall.args[0], self.resources[0]);
+      done();
+    });
+  });
+
   it("should pass specified scheme names to release scheme", function (done) {
     const self = this;
     this.getVersion.callsArgWith(1, null, "1.2.3-pre.0");
