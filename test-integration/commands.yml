@@ -46,3 +46,8 @@
   command: '{rtk} release --dry-run --config-file {base}/test-integration/fixtures/confs/rtk-keep-a-changelog.json'
   exitcode: 0
   output: 'Setting release version 1.3.0 on keep-a-changelog resource located at ../../../../../test-integration/fixtures/data/data-keep-a-changelog.md'
+
+- description: Command release dry run should use version from JSON when changelog is first
+  command: '{rtk} release --dry-run --config-file {base}/test-integration/fixtures/confs/rtk-changelog-first.json'
+  exitcode: 0
+  output: 'Setting release version 2.5.0 on keep-a-changelog resource located at ../../../../../test-integration/fixtures/data/data-keep-a-changelog.md'

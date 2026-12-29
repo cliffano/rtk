@@ -1,0 +1,15 @@
+{
+    "resources": [
+      {
+        "path": "../../../../../test-integration/fixtures/data/data-keep-a-changelog.md",
+        "type": "keep-a-changelog"
+      },
+      {
+        "path": "../../../../../test-integration/fixtures/data/data-version-source.json",
+        "type": "json",
+        "params": {
+          "property": "app_version"
+        }
+      }
+    ]
+  }
